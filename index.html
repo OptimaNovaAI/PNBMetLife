@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive AI Masterclass | OptimaNova AI × PNB MetLife</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-deep: #0a1628;
+            --navy-mid: #132743;
+            --navy-light: #1e3a5f;
+            --gold: #c9a227;
+            --gold-light: #e8c547;
+            --gold-pale: #f5e6b3;
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-400: #ced4da;
+            --gray-600: #6c757d;
+            --text-dark: #1a1a2e;
+            --gradient-gold: linear-gradient(135deg, #c9a227 0%, #e8c547 50%, #c9a227 100%);
+            --gradient-navy: linear-gradient(180deg, #0a1628 0%, #132743 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--gray-100);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            padding: 0.75rem 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--navy-deep);
+        }
+
+        .nav-logo-text {
+            color: var(--white);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-navy);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(201, 162, 39, 0.05) 0%, transparent 40%),
+                radial-gradient(ellipse at 60% 80%, rgba(30, 58, 95, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(201, 162, 39, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 162, 39, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(201, 162, 39, 0.15);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-badge-text {
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.1s forwards;
+            opacity: 0;
+        }
+
+        .hero-title span {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-400);
+            margin-bottom: 2rem;
+            max-width: 540px;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-gold);
+            color: var(--navy-deep);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(201, 162, 39, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            animation: fadeInRight 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(201, 162, 39, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            color: var(--white);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .stat-value span {
+            color: var(--gold);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .section-dark {
+            background: var(--navy-deep);
+            color: var(--white);
+        }
+
+        .section-light {
+            background: var(--white);
+        }
+
+        .section-gray {
+            background: var(--gray-100);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-dark .section-label {
+            color: var(--gold-light);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-dark .section-title {
+            color: var(--white);
+        }
+
+        .section-desc {
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .section-dark .section-desc {
+            color: var(--gray-400);
+        }
+
+        /* Differentiators Grid */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .diff-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diff-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gradient-gold);
+            transition: height 0.4s ease;
+        }
+
+        .diff-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-5px);
+            border-color: rgba(201, 162, 39, 0.3);
+        }
+
+        .diff-card:hover::before {
+            height: 100%;
+        }
+
+        .diff-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(201, 162, 39, 0.3);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .diff-title {
+            font-size: 1.25rem;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .diff-desc {
+            color: var(--gray-400);
+            font-size: 0.95rem;
+        }
+
+        /* Outcomes Section */
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .outcome-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .outcome-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--gold);
+        }
+
+        .outcome-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .outcome-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--gold);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .outcome-content h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .outcome-content p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            transform: scale(1.02);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.02) translateY(-8px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-gold);
+            color: var(--navy-deep);
+            padding: 0.4rem 1.25rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .pricing-option {
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-title {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 0.25rem;
+        }
+
+        .pricing-note {
+            color: var(--gray-600);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .pricing-features {
+            list-style: none;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Agenda Section */
+        .agenda-timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .agenda-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--navy-light) 100%);
+        }
+
+        .agenda-item {
+            position: relative;
+            padding: 1.5rem 0;
+            padding-left: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .agenda-item:last-child {
+            border-bottom: none;
+        }
+
+        .agenda-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 1.75rem;
+            width: 12px;
+            height: 12px;
+            background: var(--navy-deep);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            transform: translateX(-5px);
+        }
+
+        .agenda-time {
+            color: var(--gold);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .agenda-title {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .agenda-desc {
+            color: var(--gray-400);
+            font-size: 0.9rem;
+        }
+
+        /* Use Cases Section */
+        .usecase-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .usecase-tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--gray-200);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .usecase-tab:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .usecase-tab.active {
+            background: var(--navy-deep);
+            border-color: var(--navy-deep);
+            color: var(--white);
+        }
+
+        .usecase-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .usecase-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .usecase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .usecase-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 3px solid var(--gold);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .usecase-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .usecase-card h4 {
+            color: var(--text-dark);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .usecase-card p {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+            border-radius: 24px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(201, 162, 39, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-subtitle {
+            color: var(--gray-400);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--white);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy-deep);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer p {
+            color: var(--gray-600);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .outcomes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .contact-card {
+                padding: 3rem 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">
+            <div class="nav-logo-icon">ON</div>
+            <span class="nav-logo-text">OptimaNova AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#differentiators">Why Us</a></li>
+            <li><a href="#outcomes">Outcomes</a></li>
+            <li><a href="#pricing">Investment</a></li>
+            <li><a href="#agenda">Agenda</a></li>
+            <li><a href="#usecases">Use Cases</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span class="hero-badge-text">Prepared for PNB MetLife</span>
+                </div>
+                <h1 class="hero-title">
+                    Executive Masterclass for <span>Senior Leaders</span>
+                </h1>
+                <p class="hero-subtitle">
+                    AI, Generative AI, and Workflow Redesign in a Regulated Environment. Build executive clarity, reduce risk, and accelerate adoption.
+                </p>
+                <div class="hero-cta">
+                    <a href="#pricing" class="btn btn-primary">View Investment Options</a>
+                    <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-label">Designed For</div>
+                    <div class="stat-value"><span>120–130</span> Senior Leaders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Delivery Format</div>
+                    <div class="stat-value">In-Person <span>India</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Duration</div>
+                    <div class="stat-value"><span>4</span> Hours Intensive</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Differentiators Section -->
+    <section class="section section-dark" id="differentiators">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Why OptimaNova for MetLife</span>
+                <h2 class="section-title">Built for Executive Rooms<br>and Regulated Environments</h2>
+                <p class="section-desc">Most AI sessions increase awareness. This masterclass is designed to change decisions and behavior.</p>
+            </div>
+            <div class="diff-grid">
+                <div class="diff-card">
+                    <div class="diff-number">01</div>
+                    <h3 class="diff-title">Workflow-First, Not Tool-First</h3>
+                    <p class="diff-desc">We redesign real workflows and decision points, not just discuss capabilities.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-number">02</div>
+                    <h3 class="diff-title">Governance Integrated</h3>
+                    <p class="diff-desc">Privacy, security, human-in-the-loop controls, and auditability are built into the approach.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-number">03</div>
+                    <h3 class="diff-title">Reusable Decision Tools</h3>
+                    <p class="diff-desc">Prioritization scorecards, governance checklists, and action plan templates leaders can use immediately.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-number">04</div>
+                    <h3 class="diff-title">Rapid Tailoring</h3>
+                    <p class="diff-desc">A short discovery and pulse survey ensure we focus on the highest-leverage areas for your cohort.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-number">05</div>
+                    <h3 class="diff-title">Adoption & Measurement</h3>
+                    <p class="diff-desc">We define what success looks like, how it is measured, and what leaders must do next.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outcomes Section -->
+    <section class="section section-light" id="outcomes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Tangible Takeaways</span>
+                <h2 class="section-title">Leaders Leave With</h2>
+                <p class="section-desc">Not just insights, but actionable tools and frameworks your leadership team can deploy immediately.</p>
+            </div>
+            <div class="outcomes-grid">
+                <div class="outcome-card">
+                    <div class="outcome-icon">
+                        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                    </div>
+                    <div class="outcome-content">
+                        <h4>Prioritized Use Case Shortlist</h4>
+                        <p>Scored and ranked opportunities using Value × Feasibility × Risk methodology with clear rationale.</p>
+                    </div>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                    </div>
+                    <div class="outcome-content">
+                        <h4>Workflow Redesign Blueprint</h4>
+                        <p>Detailed templates showing steps, controls, handoffs, and metrics for priority workflows.</p>
+                    </div>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="outcome-content">
+                        <h4>Governance Checklist</h4>
+                        <p>Ready-to-use framework for regulated GenAI adoption covering privacy, security, and compliance.</p>
+                    </div>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                    </div>
+                    <div class="outcome-content">
+                        <h4>60–90 Day Action Plan</h4>
+                        <p>Clear ownership, milestones, metrics, and governance guardrails for immediate execution.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section section-gray" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Investment Options</span>
+                <h2 class="section-title">All-In Pricing</h2>
+                <p class="section-desc">Includes travel and on-site expenses for delivery in India. Final fee confirmed after discovery.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card" onclick="selectPricing(this)">
+                    <span class="pricing-option">Option A</span>
+                    <h3 class="pricing-title">In-Person Plenary Masterclass</h3>
+                    <div class="pricing-price">$40K–$60K</div>
+                    <p class="pricing-note">4-hour high-impact session</p>
+                    <ul class="pricing-features">
+                        <li>Discovery call (30 minutes)</li>
+                        <li>Leadership pulse survey</li>
+                        <li>Tailored agenda with insurance use cases</li>
+                        <li>Prioritization scorecard</li>
+                        <li>Workflow blueprint template</li>
+                        <li>Governance checklist</li>
+                        <li>Post-session executive summary</li>
+                        <li>60–90 day action plan template</li>
+                    </ul>
+                </div>
+                <div class="pricing-card featured" onclick="selectPricing(this)">
+                    <span class="pricing-badge">Recommended</span>
+                    <span class="pricing-option">Option B</span>
+                    <h3 class="pricing-title">Plenary + Structured Breakouts</h3>
+                    <div class="pricing-price">$60K–$110K</div>
+                    <p class="pricing-note">Deeper application with group outputs</p>
+                    <ul class="pricing-features">
+                        <li>Everything in Option A</li>
+                        <li>Breakout design and facilitation plan</li>
+                        <li>Small-group workflow redesign lab</li>
+                        <li>Consolidated breakout outputs</li>
+                        <li>Recommended next steps document</li>
+                    </ul>
+                </div>
+                <div class="pricing-card" onclick="selectPricing(this)">
+                    <span class="pricing-option">Option C</span>
+                    <h3 class="pricing-title">Hybrid Capability Pathway</h3>
+                    <div class="pricing-price">$85K–$165K</div>
+                    <p class="pricing-note">Sustained adoption program</p>
+                    <ul class="pricing-features">
+                        <li>Everything in Option B</li>
+                        <li>Pre-session insights brief</li>
+                        <li>Follow-up leader office hours (virtual)</li>
+                        <li>Leadership dashboard pack</li>
+                        <li>Internal rollout support</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Agenda Section -->
+    <section class="section section-dark" id="agenda">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Session Structure</span>
+                <h2 class="section-title">4-Hour In-Person Agenda</h2>
+                <p class="section-desc">A carefully sequenced experience designed to build understanding, enable decisions, and drive action.</p>
+            </div>
+            <div class="agenda-timeline">
+                <div class="agenda-item">
+                    <div class="agenda-time">20 MIN</div>
+                    <h3 class="agenda-title">Opening, Stakes & What "Good" Looks Like</h3>
+                    <p class="agenda-desc">What success and failure look like in AI adoption at leadership level. Outcomes for the session and decision points.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">35 MIN</div>
+                    <h3 class="agenda-title">AI & GenAI for Leaders: Executive Fluency</h3>
+                    <p class="agenda-desc">What GenAI is and isn't. Where it reliably creates value. Risks in regulated environments and how leaders govern them.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">60 MIN</div>
+                    <h3 class="agenda-title">Use Cases & Prioritization Across Insurance Value Chain</h3>
+                    <p class="agenda-desc">Use case mapping across claims, underwriting, servicing, distribution, contact center, risk/compliance. Interactive scoring with output of top use cases and sequencing.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">10 MIN</div>
+                    <h3 class="agenda-title">Break</h3>
+                    <p class="agenda-desc">Refresh and prepare for hands-on application.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">55 MIN</div>
+                    <h3 class="agenda-title">Workflow Redesign Lab</h3>
+                    <p class="agenda-desc">Workflow blueprint development with steps, controls, handoffs, metrics. Small-group application and share-outs.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">25 MIN</div>
+                    <h3 class="agenda-title">Data, Analytics & Measurement for Leaders</h3>
+                    <p class="agenda-desc">What leaders should ask for. Adoption metrics that matter. Dashboards that drive action.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">30 MIN</div>
+                    <h3 class="agenda-title">Operating Model, Governance & Adoption Plan</h3>
+                    <p class="agenda-desc">Guardrails, policy, privacy, security, vendor risk. Enablement and accountability cadence.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">5 MIN</div>
+                    <h3 class="agenda-title">Close: Decisions & Next Steps</h3>
+                    <p class="agenda-desc">Confirm next-step pathway and owners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="section section-light" id="usecases">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Insurance-Relevant Applications</span>
+                <h2 class="section-title">Use Cases by Function</h2>
+                <p class="section-desc">Assessed through Value, Feasibility, and Risk, mapped to appropriate controls.</p>
+            </div>
+            <div class="usecase-tabs">
+                <button class="usecase-tab active" onclick="showUsecase('claims')">Claims</button>
+                <button class="usecase-tab" onclick="showUsecase('underwriting')">Underwriting</button>
+                <button class="usecase-tab" onclick="showUsecase('servicing')">Policy Servicing</button>
+                <button class="usecase-tab" onclick="showUsecase('distribution')">Distribution</button>
+                <button class="usecase-tab" onclick="showUsecase('contact')">Contact Center</button>
+                <button class="usecase-tab" onclick="showUsecase('risk')">Risk & Compliance</button>
+            </div>
+            <div class="usecase-content active" id="claims">
+                <div class="usecase-grid">
+                    <div class="usecase-card">
+                        <h4>Summarization & Triage Support</h4>
+                        <p>Accelerate initial claim assessment with AI-powered document summarization and intelligent routing.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Knowledge Retrieval for Policy Interpretation</h4>
+                        <p>Enable claims handlers to quickly access relevant policy language and precedents.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Document Processing & Exception Handling</h4>
+                        <p>Automate routine document processing while flagging exceptions for human review.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="usecase-content" id="underwriting">
+                <div class="usecase-grid">
+                    <div class="usecase-card">
+                        <h4>Risk Narrative Drafting with Controls</h4>
+                        <p>Generate initial risk assessments with built-in review checkpoints and audit trails.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Data Extraction from Submissions</h4>
+                        <p>Automatically extract and structure key data from complex application documents.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Decision Support, Not Decision Replacement</h4>
+                        <p>Provide underwriters with AI-augmented insights while maintaining human accountability.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="usecase-content" id="servicing">
+                <div class="usecase-grid">
+                    <div class="usecase-card">
+                        <h4>Customer & Agent Copilots</h4>
+                        <p>Empower service teams with real-time AI assistance for faster, more accurate responses.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Process Automation for Routine Servicing</h4>
+                        <p>Automate standard service requests while maintaining compliance and audit readiness.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Faster Resolution with Audit Trails</h4>
+                        <p>Reduce resolution time while maintaining complete documentation for compliance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="usecase-content" id="distribution">
+                <div class="usecase-grid">
+                    <div class="usecase-card">
+                        <h4>Proposal & Communications Copilots</h4>
+                        <p>Help sales teams create compelling, compliant proposals and client communications.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Personalization Within Compliance Boundaries</h4>
+                        <p>Deliver personalized recommendations while respecting regulatory requirements.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="usecase-content" id="contact">
+                <div class="usecase-grid">
+                    <div class="usecase-card">
+                        <h4>Agent Assist</h4>
+                        <p>Real-time guidance and suggestions for contact center agents during customer interactions.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Knowledge Retrieval</h4>
+                        <p>Instant access to relevant information and procedures during calls.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Wrap-Up Automation</h4>
+                        <p>Automated call summarization and documentation to reduce after-call work.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="usecase-content" id="risk">
+                <div class="usecase-grid">
+                    <div class="usecase-card">
+                        <h4>Policy Interpretation Support</h4>
+                        <p>AI-assisted analysis of regulatory requirements and policy implications.</p>
+                    </div>
+                    <div class="usecase-card">
+                        <h4>Audit-Ready Documentation & Controls</h4>
+                        <p>Maintain comprehensive audit trails and compliance documentation automatically.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-gray" id="contact">
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-content">
+                    <h2 class="contact-title">Ready to Move Forward?</h2>
+                    <p class="contact-subtitle">We'll finalize the recommended format after a short alignment conversation and confirm a tailored agenda, staffing approach, and firm quote.</p>
+                    <a href="mailto:info@optimanova.ai" class="btn btn-primary">Start the Conversation</a>
+                    <div class="contact-info">
+                        <a href="mailto:info@optimanova.ai" class="contact-link">info@optimanova.ai</a>
+                        <a href="https://www.optimanova.ai" target="_blank" class="contact-link">www.optimanova.ai</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 OptimaNova AI. Prepared exclusively for PNB MetLife.</p>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Pricing card selection
+        function selectPricing(card) {
+            document.querySelectorAll('.pricing-card').forEach(c => {
+                c.classList.remove('featured');
+            });
+            card.classList.add('featured');
+        }
+
+        // Use case tabs
+        function showUsecase(id) {
+            // Update tabs
+            document.querySelectorAll('.usecase-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.usecase-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.querySelectorAll('.diff-card, .outcome-card, .pricing-card, .agenda-item, .usecase-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
